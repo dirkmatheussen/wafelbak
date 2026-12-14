@@ -717,6 +717,28 @@ button {
   font-size: 0.95rem;
 }
 
+.championship__trophy {
+  margin: 22px 0 0;
+  max-width: 28rem;
+}
+
+.championship__trophy img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--line);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.championship__trophy figcaption {
+  margin-top: 10px;
+  color: var(--yellow);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .demo {
   border: var(--line);
   background: var(--white);
