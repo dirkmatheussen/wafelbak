@@ -656,6 +656,28 @@ button {
   scroll-margin-top: 16px;
 }
 
+.championship__film {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.championship__film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--ink);
+  border: var(--line);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.championship__film figcaption {
+  margin-top: 10px;
+  color: var(--yellow);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .championship > .championship__copy > .eyebrow {
   color: var(--yellow);
 }
