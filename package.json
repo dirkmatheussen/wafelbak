@@ -9,11 +9,12 @@
     "build": "node scripts/migrate.mjs && node -e \"require('node:fs').accessSync('public/index.html')\"",
     "start": "node server.mjs",
     "dev": "node server.mjs",
-    "test": "node --test tests/wafelbak.test.js"
+    "test": "node --test tests/wafelbak.test.js tests/vote.test.js tests/vote-api.test.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.14",
     "express": "^4.21.2",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "qrcode-generator": "^2.0.4"
   }
 }

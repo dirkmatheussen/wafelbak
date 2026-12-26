@@ -1,7 +1,9 @@
 {
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" }
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/stemmen", "destination": "/stemmen.html" },
+    { "source": "/prijs", "destination": "/prijs.html" }
   ],
   "headers": [
     {

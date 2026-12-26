@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffd401" />
+    <meta name="robots" content="noindex" />
+    <title>Publieksprijs | Vliegend Wafelbak Monster</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body id="top" class="vote-page">
+    <a class="skip-link" href="#inhoud">Naar de inhoud</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="./">
+          <img src="./assets/mow-logo.webp" alt="Wielerclub MOW" width="426" height="198" />
+        </a>
+        <nav aria-label="Hoofdnavigatie">
+          <a href="./">Wafelbak</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page" id="inhoud">
+      <section class="vote-shell" aria-labelledby="vote-title">
+        <p class="eyebrow">Belgisch kampioenschap Eland Balken</p>
+        <h1 id="vote-title">Publieksprijs</h1>
+        <p class="vote-lead">Kies je top-3. Eerste plaats krijgt 3 punten, tweede 2, derde 1.</p>
+        <p id="voteStatus" class="form-status" role="status">Stemming laden…</p>
+
+        <form id="voteForm" hidden>
+          <ol class="vote-picks" id="votePicks">
+            <li>
+              <label>
+                1ste plaats
+                <select name="firstId" required></select>
+              </label>
+            </li>
+            <li>
+              <label>
+                2de plaats
+                <select name="secondId" required></select>
+              </label>
+            </li>
+            <li>
+              <label>
+                3de plaats
+                <select name="thirdId" required></select>
+              </label>
+            </li>
+          </ol>
+          <button class="button button--blue" type="submit">Stem uitbrengen</button>
+        </form>
+
+        <div id="voteResults" class="vote-results" hidden>
+          <h2>Uitslag</h2>
+          <ul id="voteResultsList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p>Vliegend Wafelbak Monster <span>·</span> Wielerclub MOW</p>
+        <a href="./">Terug naar de wafelbak</a>
+      </div>
+    </footer>
+
+    <script src="./src/vote.js"></script>
+  </body>
+</html>
