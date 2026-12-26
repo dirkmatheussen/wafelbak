@@ -1115,6 +1115,10 @@ button {
   font-weight: 700;
 }
 
+.vote-picks select option:disabled {
+  color: color-mix(in srgb, var(--ink) 42%, transparent);
+}
+
 .vote-picks select,
 .vote-card input,
 .vote-card textarea {
