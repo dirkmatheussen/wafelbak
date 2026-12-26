@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffd401" />
+    <meta name="robots" content="noindex" />
+    <title>Publieksprijs beheren | Vliegend Wafelbak Monster</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body id="top" class="vote-page">
+    <a class="skip-link" href="#inhoud">Naar de inhoud</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="./">
+          <img src="./assets/mow-logo.webp" alt="Wielerclub MOW" width="426" height="198" />
+        </a>
+        <nav aria-label="Hoofdnavigatie">
+          <a href="./">Wafelbak</a>
+          <a href="./stemmen">Stempagina</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page" id="inhoud">
+      <section class="vote-shell vote-shell--admin" aria-labelledby="admin-title">
+        <p class="eyebrow">Alleen voor de organisatie</p>
+        <h1 id="admin-title">Publieksprijs</h1>
+        <p id="prizeStatus" class="form-status" role="status">Beheer laden…</p>
+
+        <form id="prizeLoginForm" class="vote-card" hidden>
+          <h2>Aanmelden</h2>
+          <p>Meld je aan met het admin-e-mailadres en wachtwoord van je inschrijving.</p>
+          <label>
+            E-mail
+            <input type="email" name="email" autocomplete="username" required />
+          </label>
+          <label>
+            Wachtwoord
+            <input type="password" name="password" autocomplete="current-password" minlength="8" required />
+          </label>
+          <button class="button button--blue" type="submit">Aanmelden</button>
+        </form>
+
+        <form id="prizeUnlockForm" class="vote-card" hidden>
+          <h2>Admin-code</h2>
+          <p>Bevestig met je admin-code om de publieksprijs te beheren.</p>
+          <label>
+            Admin-code
+            <input type="password" name="secret" autocomplete="off" minlength="8" required />
+          </label>
+          <button class="button button--blue" type="submit">Ontgrendel beheer</button>
+        </form>
+
+        <div id="prizeAdmin" hidden>
+          <div class="vote-card">
+            <h2>Deelnemers</h2>
+            <p>Eén naam per lijn. De lijst kan niet wijzigen terwijl de stemming open is, of nadat er al gestemd is.</p>
+            <label>
+              Namen
+              <textarea id="contestantNames" rows="8" maxlength="2000"></textarea>
+            </label>
+            <button class="button button--paper" id="saveContestants" type="button">Lijst bewaren</button>
+          </div>
+
+          <div class="vote-card">
+            <h2>Stemming</h2>
+            <p id="voteWindowLabel"></p>
+            <div class="vote-actions">
+              <button class="button button--blue" id="startVote" type="button">Start stemming</button>
+              <button class="button button--paper" id="stopVote" type="button">Stop stemming</button>
+              <button class="button button--paper" id="resetVote" type="button">Nieuwe ronde</button>
+            </div>
+            <p id="ballotCount"></p>
+          </div>
+
+          <div class="vote-card vote-qr">
+            <h2>QR-code</h2>
+            <p>Laat het publiek deze code scannen. De stempagina werkt alleen tussen start en stop.</p>
+            <div id="qrBox" class="vote-qr__box" aria-hidden="true"></div>
+            <p><a id="voteLink" href="./stemmen">Open de stempagina</a></p>
+          </div>
+
+          <div class="vote-card">
+            <h2>Resultaat</h2>
+            <div class="vote-actions">
+              <button class="button button--blue" id="showResults" type="button">Toon uitslag aan het publiek</button>
+              <button class="button button--paper" id="hideResults" type="button">Verberg uitslag</button>
+            </div>
+            <ul id="adminResults" class="vote-results-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p>Vliegend Wafelbak Monster <span>·</span> Wielerclub MOW</p>
+        <a href="./">Terug naar de wafelbak</a>
+      </div>
+    </footer>
+
+    <script src="./src/vendor/qrcode.js"></script>
+    <script src="./src/prize-admin.js"></script>
+  </body>
+</html>
