@@ -109,7 +109,29 @@ test("admin can run a full vote and public results stay hidden until shown", asy
   assert.equal(open.data.open, true);
   assert.equal(open.data.contestants.length, 3);
 
+  const anonymous = await api(cookieJar(), "/api/vote", {
+    method: "POST",
+    body: {
+      firstId: open.data.contestants[0].id,
+      secondId: open.data.contestants[1].id,
+      thirdId: open.data.contestants[2].id,
+    },
+  });
+  assert.equal(anonymous.status, 401);
+
   const voter = cookieJar();
+  const voterRegister = await api(voter, "/api/register", {
+    method: "POST",
+    body: {
+      name: "Mila",
+      email: "mila@example.com",
+      password: "wachtwoord1",
+      nickname: "Mila",
+      consent: true,
+    },
+  });
+  assert.equal(voterRegister.status, 200);
+
   const ballot = await api(voter, "/api/vote", {
     method: "POST",
     body: {
@@ -129,6 +151,22 @@ test("admin can run a full vote and public results stay hidden until shown", asy
     },
   });
   assert.equal(again.status, 409);
+
+  const otherDevice = cookieJar();
+  const relogin = await api(otherDevice, "/api/login", {
+    method: "POST",
+    body: { email: "mila@example.com", password: "wachtwoord1" },
+  });
+  assert.equal(relogin.status, 200);
+  const secondDevice = await api(otherDevice, "/api/vote", {
+    method: "POST",
+    body: {
+      firstId: open.data.contestants[1].id,
+      secondId: open.data.contestants[0].id,
+      thirdId: open.data.contestants[2].id,
+    },
+  });
+  assert.equal(secondDevice.status, 409);
 
   const stopped = await api(admin, "/api/admin/vote/stop", { method: "POST", body: {} });
   assert.equal(stopped.status, 200);
@@ -158,6 +196,57 @@ test("admin can run a full vote and public results stay hidden until shown", asy
   assert.equal(results.data.showResults, true);
   assert.equal(results.data.results[0].name, "Ada");
   assert.equal(results.data.results[0].points, 3);
+});
+
+test("passwordless registration can vote once with its email", async () => {
+  const admin = cookieJar();
+  await api(admin, "/api/login", {
+    method: "POST",
+    body: { email: "wispelberg@gmail.com", password: "wachtwoord1" },
+  });
+  await api(admin, "/api/admin/unlock", {
+    method: "POST",
+    body: { secret: "test-admin-secret" },
+  });
+  await api(admin, "/api/admin/vote/reset", { method: "POST", body: {} });
+  const openState = await api(admin, "/api/admin/vote");
+  if (openState.data.contestants.length < 3) {
+    await api(admin, "/api/admin/vote/contestants", {
+      method: "PUT",
+      body: { names: ["Ada", "Ben", "Cis"] },
+    });
+  }
+  await api(admin, "/api/admin/vote/start", { method: "POST", body: {} });
+  const open = await api(null, "/api/vote");
+
+  const guest = cookieJar();
+  const register = await api(guest, "/api/register", {
+    method: "POST",
+    body: { name: "Jos", email: "jos@example.com" },
+  });
+  assert.equal(register.status, 200);
+
+  const first = await api(cookieJar(), "/api/vote", {
+    method: "POST",
+    body: {
+      email: "jos@example.com",
+      firstId: open.data.contestants[0].id,
+      secondId: open.data.contestants[1].id,
+      thirdId: open.data.contestants[2].id,
+    },
+  });
+  assert.equal(first.status, 200);
+
+  const again = await api(cookieJar(), "/api/vote", {
+    method: "POST",
+    body: {
+      email: "jos@example.com",
+      firstId: open.data.contestants[1].id,
+      secondId: open.data.contestants[0].id,
+      thirdId: open.data.contestants[2].id,
+    },
+  });
+  assert.equal(again.status, 409);
 });
 
 test("guest cannot manage the vote", async () => {

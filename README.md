@@ -39,8 +39,8 @@ als SHA-256-hash bewaard. Deelnemers kunnen hun inschrijving zelf verwijderen.
 
 De organisator beheert de top-3-stemming op `/prijs` (admin-aanmelding +
 admin-code): deelnemerslijst, start/stop, QR-code en uitslag. Het publiek
-stemt via `/stemmen`, alleen tussen start en stop. Elke browser kan één keer
-stemmen. Punten: 3 voor de eerste plaats, 2 voor de tweede, 1 voor de derde.
+stemt via `/stemmen`, alleen tussen start en stop. Elke inschrijving mag één
+keer stemmen. Punten: 3 voor de eerste plaats, 2 voor de tweede, 1 voor de derde.
 
 ## Tests
 
