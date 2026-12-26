@@ -30,6 +30,29 @@
         select.append(option);
       }
     }
+    syncExclusiveChoices();
+  }
+
+  function syncExclusiveChoices() {
+    const kept = new Set();
+    for (const select of selects) {
+      if (select.value && kept.has(select.value)) {
+        select.value = "";
+      }
+      if (select.value) kept.add(select.value);
+    }
+    selects.forEach((select, index) => {
+      const taken = new Set(
+        selects
+          .filter((_, other) => other !== index)
+          .map((other) => other.value)
+          .filter(Boolean),
+      );
+      for (const option of select.options) {
+        if (!option.value) continue;
+        option.disabled = taken.has(option.value);
+      }
+    });
   }
 
   function renderResults(results) {
@@ -66,6 +89,10 @@
       return;
     }
     status.textContent = "De stemming is nog niet begonnen.";
+  }
+
+  for (const select of selects) {
+    select.addEventListener("change", syncExclusiveChoices);
   }
 
   form.addEventListener("submit", async (event) => {
