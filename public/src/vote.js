@@ -1,13 +1,11 @@
 (function () {
   const status = document.getElementById("voteStatus");
   const form = document.getElementById("voteForm");
-  const loginForm = document.getElementById("voteLoginForm");
   const resultsBox = document.getElementById("voteResults");
   const resultsList = document.getElementById("voteResultsList");
   const selects = ["firstId", "secondId", "thirdId"].map((name) =>
     form.querySelector(`select[name="${name}"]`),
   );
-  let pendingEmail = "";
 
   async function request(path, options) {
     const response = await fetch(path, options);
@@ -47,15 +45,9 @@
   async function refresh() {
     const data = await request("/api/vote");
     form.hidden = true;
-    loginForm.hidden = true;
     resultsBox.hidden = true;
     if (data.open && data.voted) {
       status.textContent = "Bedankt, je stem is binnen.";
-      return;
-    }
-    if (data.open && !data.signedIn && !pendingEmail) {
-      status.textContent = "De stemming is open. Bevestig eerst je inschrijving.";
-      loginForm.hidden = false;
       return;
     }
     if (data.open) {
@@ -76,29 +68,6 @@
     status.textContent = "De stemming is nog niet begonnen.";
   }
 
-  loginForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const fields = Object.fromEntries(new FormData(loginForm));
-    const email = String(fields.email || "").trim();
-    const password = String(fields.password || "");
-    status.textContent = "Inschrijving controleren…";
-    try {
-      if (password) {
-        await request("/api/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password }),
-        });
-        pendingEmail = "";
-      } else {
-        pendingEmail = email;
-      }
-      await refresh();
-    } catch (error) {
-      status.textContent = error.message;
-    }
-  });
-
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const firstId = Number(selects[0].value);
@@ -114,14 +83,11 @@
     }
     status.textContent = "Stem versturen…";
     try {
-      const payload = { firstId, secondId, thirdId };
-      if (pendingEmail) payload.email = pendingEmail;
       await request("/api/vote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ firstId, secondId, thirdId }),
       });
-      pendingEmail = "";
       await refresh();
     } catch (error) {
       status.textContent = error.message;
